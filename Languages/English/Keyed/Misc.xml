@@ -41,6 +41,7 @@
 	<VPE.NoAvailableFingers>No available fingers.</VPE.NoAvailableFingers>
     <VPE.CurrentChanneling>Currently channeling {0}</VPE.CurrentChanneling>
     <VPE.MustBeInDark>Target must in the dark</VPE.MustBeInDark>
+    <VPE.MustBeNightAtCaster>Can only be cast at night (local time: {0}h, night is 18h-6h)</VPE.MustBeNightAtCaster>
     <VPE.MustBePsycaster>Must be a psycaster</VPE.MustBePsycaster>
     <VPE.AlreadyHasPsycast>Already knows {0}</VPE.AlreadyHasPsycast>
     <VPE.MustBeAlly>Target must be in the same faction.</VPE.MustBeAlly>

@@ -37,7 +37,7 @@
   <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
     <defName>VPE_Darkness</defName>
     <label>darkness</label>
-    <description>Select a target area to generate an orb of completely obfuscating darkness, the duration scaling with the caster’s psychic sensitivity. All vision is blocked and any attacks within or passing through will miss entirely.</description>
+    <description>Select a target area to generate an orb of completely obfuscating darkness, the duration scaling with the caster’s psychic sensitivity. The orb blocks light in the area.</description>
     <iconPath>Abilities/Nightstalker/Darkness</iconPath>
     <abilityClass>VEF.Abilities.Ability_Spawn</abilityClass>
     <castTime>60</castTime>

@@ -130,27 +130,48 @@ public class Ability_WorldTeleport : Ability
         }
         else if (targets[0].WorldObject is Caravan caravan2 && caravan2.Faction == this.pawn.Faction)
         {
-            if (caravan != null)
+            if (caravan is not null && ModCompatibility.IsVehicleCaravan(caravan) && !ModCompatibility.IsVehicleCaravan(caravan2))
             {
+                var joining = caravan2.PawnsListForReading.ToList();
+                caravan.Tile = caravan2.Tile;
+                caravan.pather.StopDead();
+                caravan2.pawns.TryTransferAllToContainer(caravan.pawns);
+                caravan.Notify_Merged(new List<Caravan>
+                {
+                    caravan2
+                });
+                caravan2.Destroy();
+                ModCompatibility.Notify_VehicleTeleported(caravan);
+                ModCompatibility.BoardPawnsIntoVehicles(caravan, joining);
+            }
+            else if (caravan is not null)
+            {
+                var joining = caravan.PawnsListForReading.ToList();
                 caravan.pawns.TryTransferAllToContainer(caravan2.pawns);
                 caravan2.Notify_Merged(new List<Caravan>
                 {
                     caravan
                 });
                 caravan.Destroy();
+                ModCompatibility.BoardPawnsIntoVehicles(caravan2, joining);
             }
             else
+            {
                 foreach (Pawn pawn4 in list)
                 {
                     caravan2.AddPawn(pawn4, true);
                     pawn4.ExitMap(false, Rot4.Invalid);
                     AbilityUtility.DoClamor(pawn4.Position, clamor.clamorRadius, this.pawn, clamor.clamorType);
                 }
+
+                ModCompatibility.BoardPawnsIntoVehicles(caravan2, list);
+            }
         }
         else if (caravan != null)
         {
             caravan.Tile = targets[0].Tile;
             caravan.pather.StopDead();
+            ModCompatibility.Notify_VehicleTeleported(caravan);
         }
         else
         {

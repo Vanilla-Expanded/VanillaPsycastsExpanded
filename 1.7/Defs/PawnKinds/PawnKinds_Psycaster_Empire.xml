@@ -150,6 +150,16 @@
       </li>
     </skills>
     <initialResistanceRange>19~30</initialResistanceRange>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.PawnKindAbilityExtension_Psycasts">
+        <implantDef>VPE_PsycastAbilityImplant</implantDef>
+        <initialLevel>1</initialLevel>
+        <statUpgradePoints>2~6</statUpgradePoints>
+        <unlockedPaths>
+          <VPE_Warlord>1~4|2~12</VPE_Warlord>
+        </unlockedPaths>
+      </li>
+    </modExtensions>
   </PawnKindDef>
    
    <PawnKindDef ParentName="RoyalBase">

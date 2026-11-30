@@ -1,6 +1,5 @@
 ﻿namespace VanillaPsycastsExpanded.Harmonist;
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -20,41 +19,18 @@ public class Ability_HealthSwap : Ability
         mote.exactPosition = source.DrawPos;
         GenSpawn.Spawn(mote, source.Position, source.MapHeld);
 
-        List<Hediff> sourceToDest = source.health.hediffSet.hediffs.Where(ShouldTransfer).ToList();
-        List<Hediff> destToSource = dest.health.hediffSet.hediffs.Where(ShouldTransfer).ToList();
+        var sourceToDest = source.health.hediffSet.hediffs.Where(hediff => ShouldTransfer(hediff) && CanReceive(dest, hediff)).ToList();
+        var destToSource = dest.health.hediffSet.hediffs.Where(hediff => ShouldTransfer(hediff) && CanReceive(source, hediff)).ToList();
 
         foreach (Hediff hediff in sourceToDest) source.health.RemoveHediff(hediff);
-
         foreach (Hediff hediff in destToSource) dest.health.RemoveHediff(hediff);
 
-        AddAll(source, destToSource);
-        AddAll(dest,   sourceToDest);
+        foreach (var hediff in sourceToDest) dest.health.AddHediff(hediff, hediff.Part);
+        foreach (var hediff in destToSource) source.health.AddHediff(hediff, hediff.Part);
     }
 
     private static bool ShouldTransfer(Hediff hediff) => hediff is Hediff_Injury or Hediff_MissingPart or Hediff_Addiction || hediff.def.tendable ||
                                                          hediff.def.makesSickThought || hediff.def.HasComp(typeof(HediffComp_Immunizable));
 
-    private static void AddAll(Pawn pawn, List<Hediff> hediffs)
-    {
-        void TryAdd()
-        {
-            hediffs.RemoveAll(hediff =>
-            {
-                if (pawn.health.hediffSet.PartIsMissing(hediff.Part)) return false;
-                try
-                {
-                    pawn.health.AddHediff(hediff, hediff.Part);
-                    return true;
-                }
-                catch (Exception e)
-                {
-                    Log.Error($"Error while swapping: {e}");
-                    return false;
-                }
-            });
-        }
-
-        TryAdd();
-        TryAdd();
-    }
+    private static bool CanReceive(Pawn pawn, Hediff hediff) => hediff.Part is null || !pawn.health.hediffSet.PartIsMissing(hediff.Part);
 }

@@ -38,8 +38,11 @@ public class Skipdoor : DoorTeleporter, IMinHeatGiver
             FleckMaker.Static(thing.Position, thing.Map, FleckDefOf.PsycastSkipFlashEntry);
             FleckMaker.Static(targetCell, targetMap, FleckDefOf.PsycastSkipInnerExit);
             FleckMaker.Static(targetCell, targetMap, FleckDefOf.PsycastSkipOuterRingExit);
-            SoundDefOf.Psycast_Skip_Entry.PlayOneShot(this);
-            SoundDefOf.Psycast_Skip_Exit.PlayOneShot(dest);
+            if (PsycastsMod.Settings.muteSkipdoor is false)
+            {
+                SoundDefOf.Psycast_Skip_Entry.PlayOneShot(this);
+                SoundDefOf.Psycast_Skip_Exit.PlayOneShot(dest);
+            }
         }
         else if (ticksLeftThisToil == 15)
         {
