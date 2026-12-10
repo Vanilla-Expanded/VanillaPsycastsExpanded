@@ -52,7 +52,7 @@ public class PawnGen_Patch
                         IEnumerable<AbilityDef> abilitySelection = new List<AbilityDef>();
 
                         for (var level = unlockedPath.unlockedAbilityLevelRange.min;
-                             level < unlockedPath.unlockedAbilityLevelRange.max && level < unlockedPath.path.MaxLevel;
+                             level <= unlockedPath.unlockedAbilityLevelRange.max && level <= unlockedPath.path.MaxLevel;
                              level++)
                             abilitySelection = abilitySelection.Concat(unlockedPath.path.abilityLevelsInOrder[level - 1].Except(PsycasterPathDef.Blank));
 
